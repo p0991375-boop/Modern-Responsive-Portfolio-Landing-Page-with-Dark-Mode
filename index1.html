@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prachi Sharma | Data Analyst & Web Developer</title>
+  <style>
+    :root {
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-hero: linear-gradient(135deg, #eff6ff 0%, #ffffff 100%);
+      --text-main: #0f172a;
+      --text-body: #334155;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --badge-bg: #dbeafe;
+      --badge-text: #1d4ed8;
+      --border: #e2e8f0;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      --input-bg: #f8fafc;
+    }
+
+    /* Dark Mode Variables */
+    body.dark-mode {
+      --bg-body: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-hero: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      --text-main: #f8fafc;
+      --text-body: #e2e8f0;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --badge-bg: rgba(59, 130, 246, 0.2);
+      --badge-text: #93c5fd;
+      --border: #334155;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --input-bg: #0f172a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-body);
+      line-height: 1.6;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* Navbar */
+    header {
+      background: var(--bg-surface);
+      padding: 16px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      transition: background-color 0.3s;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-body);
+      font-weight: 500;
+      margin-left: 18px;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .theme-btn {
+      background: var(--input-bg);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      background: var(--bg-hero);
+      transition: background 0.3s;
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.8rem;
+      line-height: 1.2;
+      color: var(--text-main);
+      margin-bottom: 16px;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 26px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      display: inline-block;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--badge-bg);
+    }
+
+    .hero-card {
+      flex: 1;
+      min-width: 280px;
+      max-width: 420px;
+      background: var(--bg-surface);
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .stat-box {
+      display: flex;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stat-box:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Services Section */
+    .section {
+      padding: 70px 8%;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 40px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      padding: 28px;
+      border-radius: 12px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: var(--text-main);
+      margin-bottom: 10px;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact Form Section */
+    .contact-section {
+      padding: 70px 8%;
+      background: var(--bg-hero);
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      padding: 36px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .contact-container h2 {
+      text-align: center;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .contact-container p {
+      text-align: center;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .form-submit {
+      width: 100%;
+    }
+
+    .success-msg {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #dcfce7;
+      color: #166534;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .nav-right {
+        flex-direction: column;
+        gap: 10px;
+      }
+      nav a {
+        margin: 0 10px;
+      }
+      .hero-text h1 {
+        font-size: 2.1rem;
+      }
+      .contact-container {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Prachi.Dev</div>
+    <div class="nav-right">
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="badge">Available for Freelance Work</span>
+      <h1>Smart Data Analytics & Modern Web Solutions</h1>
+      <p>I help startups and small businesses turn messy data into clear Power BI dashboards and build fast, responsive websites using Python, Flask, and AI workflows.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn btn-primary">Hire Me</a>
+        <a href="#services" class="btn btn-secondary">View Services</a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Core Tech Stack</h3>
+      <div class="stat-box">
+        <span class="stat-label">Data & BI</span>
+        <span class="stat-value">Power BI, Excel, SQL</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Web Development</span>
+        <span class="stat-value">HTML, CSS, JS, Flask</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Workflow</span>
+        <span class="stat-value">AI-Assisted Delivery</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Availability</span>
+        <span class="stat-value">Part-Time / Remote</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services">
+    <h2>What I Can Do For You</h2>
+    <p class="section-subtitle">Fast, accurate, and tailored solutions for your business needs.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>📊 Data Cleaning & Dashboards</h3>
+        <p>Transform raw Excel or CSV files into clean, interactive Power BI and Excel dashboards with clear business insights.</p>
+      </div>
+      <div class="card">
+        <h3>💻 Responsive Landing Pages</h3>
+        <p>Clean, mobile-friendly websites and portfolio pages built with modern HTML5, CSS3, and JavaScript.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ AI-Accelerated Automation</h3>
+        <p>Faster turnaround on scripts, content formatting, SQL queries, and documentation using smart AI workflows.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="contact-container">
+      <h2>Let's Work Together</h2>
+      <p>Have a project or dataset in mind? Send me a quick message.</p>
+      
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="service">Service Needed</label>
+          <select id="service">
+            <option value="data">Data Cleaning / Power BI Dashboard</option>
+            <option value="web">Responsive Website / Landing Page</option>
+            <option value="ai">AI-Assisted Automation / Script</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Project Details</label>
+          <textarea id="message" placeholder="Tell me briefly about your project..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary form-submit">Send Message</button>
+        <div class="success-msg" id="successMsg">
+          ✅ Thank you! Your message has been sent (demo mode).
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Prachi Sharma | Built with HTML, CSS & JavaScript
+  </footer>
+
+  <script>
+    // Dark Mode Toggle Logic
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+
+    themeToggle.addEventListener('click', () => {
+      body.classList.toggle('dark-mode');
+      if (body.classList.contains('dark-mode')) {
+        themeToggle.textContent = '☀️ Light Mode';
+      } else {
+        themeToggle.textContent = '🌙 Dark Mode';
+      }
+    });
+
+    // Contact Form Submit Logic (Demo)
+    const contactForm = document.getElementById('contactForm');
+    const successMsg = document.getElementById('successMsg');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      successMsg.style.display = 'block';
+      contactForm.reset();
+    });
+  </script>
+
+</body>
+</html>
